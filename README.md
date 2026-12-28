@@ -15,4 +15,3 @@ py -3.10 -m venv .venv
 .venv\Scripts\python.exe -m pip install --upgrade pip==25.3 setuptools==80.9.0 wheel==0.45.1
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ~~~
-да могу
