@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Помощник фреймворка</title>
+  <link rel="icon" href="/static/mark.svg">
+  <link rel="stylesheet" href="/static/eco_workspace.css?v=14">
+  <script src="/static/eco_workspace.js?v=20" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Zm10 10-10 5-10-5m20 5-10 5-10-5"/></symbol>
+    <symbol id="icon-document" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h4"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M2 5h4m4 0h12M2 12h10m4 0h6M2 19h4m4 0h12"/><circle cx="8" cy="5" r="2"/><circle cx="14" cy="12" r="2"/><circle cx="8" cy="19" r="2"/></symbol>
+    <symbol id="icon-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm-9 5 9 5 9-5m-9 5v10"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7a8.5 8.5 0 0 0-14-2L3 8m0-5v5h5m-4 9a8.5 8.5 0 0 0 14 2l3-3m0 5v-5h-5"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+    <symbol id="icon-tag" viewBox="0 0 24 24"><path d="M3 13 13 3h8v8L11 21l-8-8Z"/><circle cx="17" cy="7" r="1"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">К содержимому</a>
+
+  <header class="topbar">
+    <a class="brand" href="/">
+      <svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg>
+      Помощник фреймворка
+    </a>
+    <div class="topbar-controls">
+      <div class="server-status" role="status">
+        <span class="status-dot" id="server-dot"></span>
+        <span id="server-label">Подключение…</span>
+      </div>
+      <label class="visually-hidden" for="workspace-select">Рабочий набор</label>
+      <select id="workspace-select" disabled>
+        <option value="domain">Основная модель</option>
+        <option value="small-talk">Small Talk</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav aria-label="Разделы помощника">
+        <button class="nav-item active" data-page="data" aria-current="page">
+          <svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>
+          Подготовка разметки
+        </button>
+        <button class="nav-item" data-page="train">
+          <svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg>
+          Обучение
+        </button>
+        <button class="nav-item" data-page="analyze">
+          <svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg>
+          Проверка модели
+        </button>
+      </nav>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <div id="workspace-error" role="alert" hidden></div>
+      <section class="page" id="page-data" aria-labelledby="heading-data">
+        <header class="page-heading">
+          <h1 id="heading-data">Подготовка разметки</h1>
+        </header>
+        <section class="source-card">
+          <div>
+            <h2>Источник фраз — schema.py</h2>
+            <p>Фразы из <code>Category.phrases</code></p>
+          </div>
+          <div class="actions">
+            <button class="button" id="refresh-data" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg> Обновить
+            </button>
+            <a class="button outline" id="download-schema" aria-disabled="true">
+              <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg> Скачать schema.py
+            </a>
+          </div>
+        </section>
+
+        <section class="data-section" aria-labelledby="frames-heading">
+          <h2 id="frames-heading"><span id="dataset-kind-title">Фреймы</span> <span id="dataset-details"></span></h2>
+          <ul id="frame-grid" class="frame-grid" hidden></ul>
+          <details id="frame-details" hidden>
+            <summary id="frame-details-label">Слоты и исходные фразы</summary>
+            <div id="frame-list"></div>
+          </details>
+        </section>
+
+        <section class="data-section" aria-labelledby="preparation-heading">
+          <h2 id="preparation-heading">Создать разметку</h2>
+          <div class="preparation-actions">
+            <button class="button outline" id="create-bio" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#icon-tag"/></svg> BIO для BERT-NER
+            </button>
+            <button class="button outline" id="prepare-classifier" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg> BERT-классификатор
+            </button>
+            <button class="button outline" id="prepare-cross-encoder" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg> Cross-Encoder
+            </button>
+            <button class="button outline" id="prepare-gliner-intents" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg> GLiNER · намерения
+            </button>
+            <button class="button outline" id="prepare-gliner-slots" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#icon-tag"/></svg> GLiNER · сущности
+            </button>
+            <button class="button outline" id="prepare-gliner-both" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg> GLiNER · оба набора
+            </button>
+          </div>
+          <label class="gliner-preparation-label compact-select" id="gliner-intent-label-field">Метки намерений GLiNER
+            <select id="gliner-intent-label" disabled><option value="name">Category.name</option><option value="description">Category.description</option></select>
+          </label>
+          <p class="muted" id="gliner-prep-note" hidden></p>
+        </section>
+
+        <section class="data-section" aria-labelledby="preparation-journal">
+          <div class="section-heading">
+            <h2 id="preparation-journal">Журнал</h2>
+            <label id="preparation-picker" class="compact-select" hidden>
+              <span class="visually-hidden">Вид разметки в журнале</span>
+              <select id="preparation-kind"></select>
+            </label>
+          </div>
+          <div class="status-card" role="status">
+            <svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg>
+            <span id="bio-status">Ожидание</span>
+            <span class="status-detail" id="bio-summary"></span>
+          </div>
+          <div id="bio-error" role="alert" hidden></div>
+          <details id="bio-log-details" hidden>
+            <summary>Подробности</summary>
+            <a id="bio-log-download">Скачать журнал подготовки</a>
+            <pre id="bio-log"></pre>
+          </details>
+          <div id="bio-results" hidden>
+            <label id="gliner-output-field" class="compact-select" hidden>Набор GLiNER <select id="gliner-output"></select></label>
+            <p id="bio-counts" class="muted"></p>
+            <p id="gliner-preparation-errors" class="muted" hidden></p>
+            <div id="bio-stale" role="status" hidden></div>
+            <div class="actions">
+              <a class="button outline" id="download-bio">Скачать набор · ZIP</a>
+              <a class="button" id="download-report">Скачать отчёт</a>
+              <button class="button" id="use-for-training">К обучению</button>
+            </div>
+            <details id="review-panel" hidden>
+              <summary id="review-title">Фразы для проверки</summary>
+              <p id="review-summary" class="muted"></p>
+              <div class="actions">
+                <a class="button" id="download-excluded-csv" download>Скачать CSV</a>
+                <a class="button" id="download-excluded-txt" download>Скачать TXT</a>
+              </div>
+              <div id="review-records"></div>
+            </details>
+            <details id="gliner-audit" hidden>
+              <summary>Статистика по сущностям и диагностика</summary>
+              <p id="gliner-audit-note" class="muted"></p>
+              <pre id="gliner-entity-stats"></pre>
+              <label>Показать <select id="gliner-audit-filter"><option value="all">Все проблемы</option><option value="UNKNOWN">Неизвестные слои</option><option value="AMBIGUOUS">Неоднозначные слои</option><option value="excluded">Исключённые фразы</option></select></label>
+              <div id="gliner-audit-rows"></div>
+            </details>
+            <details>
+              <summary>Пример разметки</summary>
+              <pre id="bio-preview"></pre>
+            </details>
+          </div>
+        </section>
+      </section>
+
+      <section class="page" id="page-train" aria-labelledby="heading-train" hidden>
+        <header class="page-heading">
+          <h1 id="heading-train">Обучение моделей</h1>
+        </header>
+        <form id="training-form">
+          <div class="training-fields">
+            <div class="field">
+              <label for="train-task">Модель</label>
+              <select id="train-task">
+                <option value="classifier">Классификатор запросов · BERT</option>
+                <option value="cross_encoder">Cross-Encoder</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="train-dataset">Набор данных</label>
+              <select id="train-dataset" disabled></select>
+              <p id="train-count" class="muted" hidden></p>
+            </div>
+            <div class="field">
+              <label for="train-source">Исходные веса</label>
+              <select id="train-source">
+                <option value="base">Базовая предобученная модель</option>
+                <option value="current">Обученная модель</option>
+              </select>
+            </div>
+            <div class="field epochs-field">
+              <label for="train-epochs">Эпохи</label>
+              <input id="train-epochs" type="number" min="1" max="30" value="3" required>
+            </div>
+            <div class="field">
+              <label for="train-device">Устройство</label>
+              <select id="train-device">
+                <option value="cuda">GPU (CUDA)</option>
+                <option value="cpu" selected>CPU</option>
+              </select>
+            </div>
+          </div>
+          <div id="gliner-train-main" class="training-fields gliner-fields" hidden>
+            <label>Размер мини-пакета<input name="micro_batch" type="number" min="1" value="1"></label>
+            <label>Точность<select name="precision"><option value="bf16">BF16</option><option value="fp32">FP32</option></select></label>
+          </div>
+          <details id="gliner-train-options" hidden>
+            <summary>Дополнительные параметры GLiNER</summary>
+            <div class="training-fields gliner-fields">
+              <label>Learning rate энкодера<input name="encoder_lr" type="number" min="0.000000001" step="any" value="0.000005"></label>
+              <label>Learning rate головы<input name="head_lr" type="number" min="0.000000001" step="any" value="0.000007"></label>
+              <label>Накопление градиента<input name="accumulation" type="number" min="1" value="8"></label>
+              <label>Размораживаемые блоки<input name="encoder_layers" type="number" min="0" value="4"></label>
+              <label>Weight decay<input name="weight_decay" type="number" min="0" step="any" value="0.01"></label>
+              <label>Доля warmup<input name="warmup" type="number" min="0" max="0.999999" step="any" value="0.1"></label>
+              <label>Эпохи без улучшения<input name="patience" type="number" min="1" value="2"></label>
+              <label>Seed<input name="seed" type="number" min="0" value="42"></label>
+            </div>
+            <label><input id="gliner-smoke" type="checkbox"> Техническая проба · один шаг оптимизатора</label>
+          </details>
+          <div id="training-dependencies" role="status" hidden></div>
+          <div class="actions form-actions">
+            <button class="button primary" id="start-training" disabled>Запустить обучение <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          </div>
+          <div id="train-error" role="alert" hidden></div>
+        </form>
+        <section class="separated-section" aria-labelledby="training-journal">
+          <h2 id="training-journal">Журнал обучения</h2>
+          <div class="status-card" role="status">
+            <svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg>
+            <span id="train-status">Обучение не запускалось</span>
+            <span class="status-detail" id="train-output"></span>
+          </div>
+          <div id="gliner-training-metrics" hidden>
+            <p id="gliner-training-phase" class="muted"></p>
+            <table><thead><tr><th>Эпоха</th><th>Training loss</th><th>Validation loss</th><th id="gliner-f1-title">Validation F1</th></tr></thead><tbody id="gliner-epoch-rows"></tbody></table>
+          </div>
+          <details id="train-log-details" hidden>
+            <summary>Подробности</summary>
+            <a id="train-log-download">Скачать журнал обучения</a>
+            <pre id="train-log"></pre>
+          </details>
+        </section>
+      </section>
+
+      <section class="page" id="page-analyze" aria-labelledby="heading-analyze" hidden>
+        <header class="page-heading">
+          <h1 id="heading-analyze">Проверка модели</h1>
+        </header>
+        <form id="analysis-form">
+          <div class="analysis-controls">
+            <label class="visually-hidden" for="analysis-pipeline">Режим проверки</label>
+            <select id="analysis-pipeline">
+              <option value="domain">Предметная модель</option>
+              <option value="small_talk">Small Talk</option>
+              <option value="combined">Совместная обработка</option>
+            </select>
+            <label id="dialog-context" hidden><input id="dialog-active" type="checkbox"> Активный предметный диалог</label>
+          </div>
+          <fieldset class="training-fields method-fields" id="subject-modes">
+            <legend class="visually-hidden">Модель для проверки</legend>
+            <label>Классификация намерения<select id="analysis-classifier"><option value="2">BERT</option><option value="ce">Cross-Encoder</option></select></label>
+            <label>Извлечение сущностей<select id="analysis-extractor"><option value="current">Текущий извлекатель</option></select></label>
+            <label id="analysis-strategy-field" hidden>Обработка слотов<select id="analysis-strategy"><option value="pipeline">Правила области + GLiNER</option><option value="gliner-only">Только GLiNER</option></select></label>
+          </fieldset>
+          <label class="visually-hidden" for="query">Текст запроса</label>
+          <textarea id="query" rows="3" maxlength="6000" placeholder="Текст запроса…"></textarea>
+          <div class="actions form-actions">
+            <button class="button primary" id="analyze-button" aria-keyshortcuts="Control+Enter Meta+Enter" disabled>Проверить запрос <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <span class="muted shortcut">Ctrl + Enter</span>
+          </div>
+          <div id="model-warnings" role="status" hidden></div>
+          <div id="analysis-error" role="alert" hidden></div>
+        </form>
+        <section class="separated-section" aria-labelledby="analysis-heading">
+          <h2 id="analysis-heading">Результат проверки</h2>
+          <div class="status-card" id="analysis-empty" role="status">
+            <svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg>
+            <span id="analysis-note">Загрузка моделей…</span>
+          </div>
+          <div id="analysis-panel" class="analysis-result" hidden>
+            <p id="analysis-route" class="muted" hidden></p>
+            <div class="section-heading">
+              <h3 id="query-category"></h3>
+              <span class="muted" id="query-confidence"></span>
+            </div>
+            <p id="query-highlight" class="highlighted-text"></p>
+            <details id="query-spans" hidden><summary>Слои подсветки и координаты</summary><div id="query-span-layers"></div></details>
+            <div id="query-slots" class="slot-list"></div>
+            <p id="small-talk-answer" hidden></p>
+            <details id="small-talk-scores" hidden>
+              <summary>Оценки категорий Small Talk</summary>
+              <pre id="small-talk-score-list"></pre>
+            </details>
+            <details id="analysis-models" hidden>
+              <summary>Версии моделей</summary>
+              <pre id="analysis-model-paths"></pre>
+            </details>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

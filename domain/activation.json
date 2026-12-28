@@ -1,0 +1,19 @@
+{
+  "domain_id": "project",
+  "files": {
+    "assistant.json": "20f1371609d8515fd372d277d9c6c48e9fafd4078ea70fa108b4c750233b8de0",
+    "classification_groups.py": "9343894d6e7795254140a54d20fcb269445546b7240252183704093433b992cd",
+    "entities.py": "8c7fb5355b2e93d551c3a84b3126ad0ee1712bb6ad826e3ff4b50c301d0af8ca",
+    "name_disambiguation.py": "3aa90622cdf3aed4e2e7fb587537daed1a5f6a715273d805f0378f66ca3880ae",
+    "ner_reviews.py": "52aa60190dd9643f32867b0c9e072c93c32ab50c46b485c68a5e686cdb506fa4",
+    "object_catalog.py": "2217bd4a7a655c95c3b3de7a67bd558def5b68c7fe90e754f3675881f9c6cc16",
+    "object_names.csv": "d139a361d2db7b1cfd998e360f9b799b97832ee0196371eced3728e28496ae6a",
+    "postprocessor.py": "dd9b10d9dac657582688a1e12e916583d9b215b3830843b9e2effa6a39df8c81",
+    "schema.py": "cc7f9bf80951bdf3b64916db233c5636005776f265791d433dd9744fd94b5236"
+  },
+  "shared_types_sha256": "3568e19dcf6eaf2c606fc7e4628213fd1f1bdda6fd1274e169433143fc8bad55",
+  "origin": {
+    "source_sha256": "4cefc115b320cfc3814a2cd43c63421917a80296f896f3d4435f9ecd689826d3",
+    "dictionary_sha256": "8c7fb5355b2e93d551c3a84b3126ad0ee1712bb6ad826e3ff4b50c301d0af8ca"
+  }
+}

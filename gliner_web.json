@@ -1,0 +1,16 @@
+{
+  "project": {
+    "holdouts": [
+      "data/dataset_FEATURE_holdout.json",
+      "data/dataset_LOCATION_holdout.json",
+      "data/dataset_OBJECT_NAME_holdout.json"
+    ]
+  },
+  "documents": {
+    "reviewed": "domains/documents/reviewed_annotations.json",
+    "holdouts": [
+      "domains/documents/test_gold.jsonl"
+    ],
+    "validation_split": "domains/documents/gliner_validation_split.json"
+  }
+}

@@ -1,0 +1,8 @@
+[
+  {"text": "Покажи фотографию байкальской нерпы.", "frame": "О3", "slots": {"OBJECT_TYPE": ["фауна"], "OBJECT_NAME": ["байкальская нерпа"], "MODALITY": ["изображение"], "FEATURE": []}},
+  {"text": "Где обитает сибирский кедр?", "frame": "О5", "slots": {"OBJECT_TYPE": ["флора"], "OBJECT_NAME": ["сибирский кедр"], "MODALITY": ["гео"], "LOCATION": []}},
+  {"text": "Какие растения тут растут?", "frame": "О12", "slots": {"OBJECT_TYPE": ["флора"], "LOCATION": []}},
+  {"text": "Что за растение чабрец?", "frame": "О1", "slots": {"OBJECT_TYPE": ["флора"], "OBJECT_NAME": ["Чабрец (Тимьян)"], "MODALITY": ["текст"]}},
+  {"text": "Можно фото ели сибирской зимой?", "frame": "О3", "slots": {"OBJECT_TYPE": ["флора"], "OBJECT_NAME": ["ель сибирская"], "MODALITY": ["изображение"], "FEATURE": ["зима"]}},
+  {"text": "Можно фото ели сидирской зимой?", "frame": "О3", "slots": {"OBJECT_TYPE": ["флора"], "OBJECT_NAME": ["ель сибирская"], "MODALITY": ["изображение"], "FEATURE": ["зима"]}}
+]

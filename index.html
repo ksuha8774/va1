@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NLU Ticket System</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body { background: #f8f9fa; }
+  .card { border-radius: 8px; }
+  .slot-badge { font-size: 0.85rem; }
+  #spinner { display: none; }
+  .status-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot-ok  { background: #198754; }
+  .dot-err { background: #dc3545; }
+  .search-result { border-left: 3px solid #0d6efd; padding-left: 10px; margin-bottom: 8px; }
+  .train-log {
+    font-family: monospace; font-size: 0.8rem;
+    background: #1e1e1e; color: #d4d4d4;
+    border-radius: 6px; padding: 10px;
+    height: 220px; overflow-y: auto;
+    white-space: pre-wrap; word-break: break-all;
+  }
+  .train-log .log-ok   { color: #4ec994; }
+  .train-log .log-err  { color: #f48771; }
+  .train-log .log-info { color: #9cdcfe; }
+  .progress { height: 6px; }
+</style>
+</head>
+<body>
+<div class="container py-4">
+
+  <!-- Заголовок -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">NLU Ticket System</h4>
+    <div class="d-flex gap-3 align-items-center small text-muted" id="status-bar">
+      <span><span class="status-dot dot-err" id="dot-es"></span> ES</span>
+      <span><span class="status-dot dot-err" id="dot-chroma"></span> Chroma</span>
+    </div>
+  </div>
+
+  <!-- Вкладки -->
+  <ul class="nav nav-tabs mb-3" id="mainTabs">
+    <li class="nav-item">
+      <button class="nav-link active" onclick="switchTab('analyze', this)">Анализ тикетов</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" onclick="switchTab('train', this)">Обучение моделей</button>
+    </li>
+  </ul>
+
+  <!-- ═══ ВКЛАДКА: АНАЛИЗ ═══ -->
+  <div id="tab-analyze">
+  <div class="row g-3">
+
+    <!-- Левая колонка: анализ тикета -->
+    <div class="col-md-7">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="card-title">Анализ тикета</h6>
+
+          <div class="mb-2">
+            <label class="form-label small mb-1">Режим обработки</label>
+            <select class="form-select form-select-sm" id="mode">
+              <option value="1">1 — Специфичный (все слоты)</option>
+              <option value="2" selected>2 — Схема-фреймы (Per-Entity)</option>
+              <option value="3">3 — RAG (kNN + CrossEncoder)</option>
+            </select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label small mb-1">Текст тикета</label>
+            <textarea class="form-control form-control-sm" id="ticket-text" rows="4"
+              placeholder="Введите текст обращения..."></textarea>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary btn-sm" onclick="analyzeTicket()">
+              Анализировать
+            </button>
+            <div id="spinner" class="spinner-border spinner-border-sm text-primary mt-1" role="status"></div>
+          </div>
+
+          <!-- Результат -->
+          <div id="result-area" class="mt-3" style="display:none">
+            <hr class="my-2">
+            <div class="mb-2">
+              <span class="small text-muted">Класс:</span>
+              <span class="fw-semibold" id="res-class"></span>
+              <span class="text-muted small ms-1" id="res-conf"></span>
+            </div>
+            <div id="res-slots"></div>
+            <div class="mt-2 d-flex align-items-center gap-2">
+              <button class="btn btn-success btn-sm" onclick="saveTicket()">
+                Сохранить в ES
+              </button>
+              <span id="save-result" class="small"></span>
+            </div>
+          </div>
+          <div id="result-error" class="mt-2 text-danger small" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Правая колонка: ES-команды -->
+    <div class="col-md-5">
+
+      <!-- Поиск -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+          <h6 class="card-title">Поиск</h6>
+          <div class="input-group input-group-sm mb-2">
+            <input type="text" class="form-control" id="search-query"
+              placeholder="Текст для поиска...">
+            <button class="btn btn-outline-primary" onclick="searchTickets()">Найти</button>
+          </div>
+          <div class="input-group input-group-sm mb-2">
+            <input type="text" class="form-control" id="similar-query"
+              placeholder="Текст для поиска похожих...">
+            <button class="btn btn-outline-secondary" onclick="findSimilar()">Похожие</button>
+          </div>
+          <div id="search-results" class="mt-2" style="max-height:220px;overflow-y:auto"></div>
+        </div>
+      </div>
+
+      <!-- Удаление -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+          <h6 class="card-title">Удаление тикета</h6>
+          <div class="input-group input-group-sm">
+            <input type="text" class="form-control" id="delete-id"
+              placeholder="ID тикета...">
+            <button class="btn btn-outline-danger" onclick="deleteTicket()">Удалить</button>
+          </div>
+          <div id="delete-result" class="mt-1 small"></div>
+        </div>
+      </div>
+
+      <!-- Статистика -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="card-title mb-0">Статистика ES</h6>
+            <button class="btn btn-outline-secondary btn-sm" onclick="loadStats()">Обновить</button>
+          </div>
+          <div id="stats-area" class="small text-muted">Нажмите «Обновить»</div>
+        </div>
+      </div>
+
+      <!-- Chroma -->
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="card-title">Chroma DB</h6>
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-outline-secondary btn-sm" onclick="chromaStats()">Статистика</button>
+            <button class="btn btn-outline-warning btn-sm" onclick="chromaImport()">Импорт из ES</button>
+            <button class="btn btn-outline-info btn-sm" onclick="chromaIndex()">Индекс сущностей</button>
+          </div>
+          <div id="chroma-result" class="mt-2 small text-muted"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </div> <!-- /tab-analyze -->
+
+  <!-- ═══ ВКЛАДКА: ОБУЧЕНИЕ ═══ -->
+  <div id="tab-train" style="display:none">
+  <div class="row g-3">
+
+    <!-- Классификатор -->
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="card-title">Классификатор (BERT)</h6>
+          <p class="small text-muted mb-2">
+            Обучает модель определения класса тикета.<br>
+            Датасет: <code>data/tikety_train.json</code>
+          </p>
+          <div class="mb-2">
+            <label class="form-label small mb-1">Выходная папка</label>
+            <input type="text" class="form-control form-control-sm" id="clf-output"
+              value="models/classifier_best">
+          </div>
+          <div class="mb-2">
+            <label class="form-label small mb-1">Эпох</label>
+            <input type="number" class="form-control form-control-sm" id="clf-epochs" value="5" min="1" max="20">
+          </div>
+          <button class="btn btn-primary btn-sm" id="btn-clf"
+            onclick="startTraining('classifier')">
+            Запустить обучение
+          </button>
+          <div class="mt-2">
+            <div class="progress mb-1" id="clf-progress-wrap" style="display:none">
+              <div class="progress-bar progress-bar-striped progress-bar-animated"
+                id="clf-progress" style="width:0%"></div>
+            </div>
+            <div class="train-log mt-1" id="clf-log" style="display:none"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Per-Entity NER -->
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="card-title">Per-Entity NER (BERT)</h6>
+          <p class="small text-muted mb-2">
+            Обучает отдельные BERT-модели для каждой сущности.<br>
+            Датасет: <code>data/ner_specific_tickets.json</code>
+          </p>
+          <div class="mb-2">
+            <label class="form-label small mb-1">Выходная папка</label>
+            <input type="text" class="form-control form-control-sm" id="ner-output"
+              value="models">
+          </div>
+          <div class="mb-2">
+            <label class="form-label small mb-1">Эпох</label>
+            <input type="number" class="form-control form-control-sm" id="ner-epochs" value="3" min="1" max="10">
+          </div>
+          <button class="btn btn-primary btn-sm" id="btn-ner"
+            onclick="startTraining('ner_specific')">
+            Запустить обучение
+          </button>
+          <div class="mt-2">
+            <div class="progress mb-1" id="ner-progress-wrap" style="display:none">
+              <div class="progress-bar progress-bar-striped progress-bar-animated"
+                id="ner-progress" style="width:0%"></div>
+            </div>
+            <div class="train-log mt-1" id="ner-log" style="display:none"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CrossEncoder -->
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="card-title">CrossEncoder (RAG)</h6>
+          <p class="small text-muted mb-2">
+            Обучает ранкер слотов для режима 4.<br>
+            Датасет: <code>tools/data_generation/runs/cross_encoder_dataset.json</code>
+          </p>
+          <div class="mb-2">
+            <label class="form-label small mb-1">Выходная папка</label>
+            <input type="text" class="form-control form-control-sm" id="ce-output"
+              value="models/cross_encoder">
+          </div>
+          <div class="mb-2">
+            <label class="form-label small mb-1">Эпох</label>
+            <input type="number" class="form-control form-control-sm" id="ce-epochs" value="3" min="1" max="10">
+          </div>
+          <button class="btn btn-primary btn-sm" id="btn-ce"
+            onclick="startTraining('cross_encoder')">
+            Запустить обучение
+          </button>
+          <div class="mt-2">
+            <div class="progress mb-1" id="ce-progress-wrap" style="display:none">
+              <div class="progress-bar progress-bar-striped progress-bar-animated"
+                id="ce-progress" style="width:0%"></div>
+            </div>
+            <div class="train-log mt-1" id="ce-log" style="display:none"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  </div> <!-- /tab-train -->
+
+</div> <!-- /container -->
+
+<script>
+// ── Переключение вкладок ──────────────────────────────────────────────────────
+function switchTab(name, btn) {
+  document.querySelectorAll('[id^="tab-"]').forEach(t => t.style.display = 'none');
+  document.getElementById('tab-' + name).style.display = 'block';
+  document.querySelectorAll('#mainTabs .nav-link').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── Обучение моделей (SSE) ────────────────────────────────────────────────────
+const TRAIN_CONFIG = {
+  classifier:    { log: 'clf-log', progress: 'clf-progress', wrap: 'clf-progress-wrap', btn: 'btn-clf', output: 'clf-output', epochs: 'clf-epochs' },
+  ner_specific:  { log: 'ner-log', progress: 'ner-progress', wrap: 'ner-progress-wrap', btn: 'btn-ner', output: 'ner-output', epochs: 'ner-epochs' },
+  cross_encoder: { log: 'ce-log',  progress: 'ce-progress',  wrap: 'ce-progress-wrap',  btn: 'btn-ce',  output: 'ce-output',  epochs: 'ce-epochs'  },
+};
+
+function startTraining(model) {
+  const cfg    = TRAIN_CONFIG[model];
+  const logEl  = document.getElementById(cfg.log);
+  const progEl = document.getElementById(cfg.progress);
+  const wrapEl = document.getElementById(cfg.wrap);
+  const btnEl  = document.getElementById(cfg.btn);
+  const output = document.getElementById(cfg.output).value.trim();
+  const epochs = document.getElementById(cfg.epochs).value;
+
+  logEl.innerHTML = '';
+  logEl.style.display = 'block';
+  wrapEl.style.display = 'block';
+  progEl.style.width = '5%';
+  btnEl.disabled = true;
+
+  const url = `/api/train/${model}?output=${encodeURIComponent(output)}&epochs=${epochs}`;
+  const es  = new EventSource(url);
+
+  es.onmessage = (e) => {
+    const data = JSON.parse(e.data);
+
+    // Лог
+    const line = document.createElement('div');
+    line.className = data.type === 'error' ? 'log-err'
+                   : data.type === 'done'  ? 'log-ok'
+                   : 'log-info';
+    line.textContent = data.text;
+    logEl.appendChild(line);
+    logEl.scrollTop = logEl.scrollHeight;
+
+    // Прогресс
+    if (data.progress !== undefined) {
+      progEl.style.width = data.progress + '%';
+    }
+
+    // Завершение
+    if (data.type === 'done' || data.type === 'error') {
+      es.close();
+      btnEl.disabled = false;
+      progEl.style.width = data.type === 'done' ? '100%' : progEl.style.width;
+      if (data.type === 'done') {
+        progEl.classList.remove('progress-bar-animated', 'progress-bar-striped');
+        progEl.classList.add('bg-success');
+      } else {
+        progEl.classList.add('bg-danger');
+        progEl.classList.remove('progress-bar-animated');
+      }
+    }
+  };
+
+  es.onerror = () => {
+    const line = document.createElement('div');
+    line.className = 'log-err';
+    line.textContent = 'Соединение прервано.';
+    logEl.appendChild(line);
+    es.close();
+    btnEl.disabled = false;
+  };
+}
+
+// ── Статус при загрузке ───────────────────────────────────────────────────────
+async function checkStatus() {
+  const r = await fetch('/api/status');
+  const d = await r.json();
+  document.getElementById('dot-es').className     = 'status-dot ' + (d.es     ? 'dot-ok' : 'dot-err');
+  document.getElementById('dot-chroma').className = 'status-dot ' + (d.chroma ? 'dot-ok' : 'dot-err');
+  // Режим 3 (LLM) доступен если он инициализирован — не зависит от Chroma
+  const opt3 = document.querySelector('#mode option[value="3"]');
+  if (opt3 && d.modes && !d.modes.includes('3')) opt3.disabled = true;
+}
+checkStatus();
+
+// ── Анализ тикета ─────────────────────────────────────────────────────────────
+async function analyzeTicket() {
+  const text = document.getElementById('ticket-text').value.trim();
+  if (!text) return;
+  const mode = document.getElementById('mode').value;
+
+  document.getElementById('spinner').style.display = 'inline-block';
+  document.getElementById('result-area').style.display = 'none';
+  document.getElementById('result-error').style.display = 'none';
+
+  try {
+    const r = await fetch('/api/analyze', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({text, mode})
+    });
+    const d = await r.json();
+
+    if (d.error) {
+      document.getElementById('result-error').textContent = d.error;
+      document.getElementById('result-error').style.display = 'block';
+      return;
+    }
+
+    document.getElementById('res-class').textContent = d.category;
+    document.getElementById('res-conf').textContent  = `(${(d.confidence * 100).toFixed(0)}%)`;
+
+    const slotsEl = document.getElementById('res-slots');
+    if (d.slots.length === 0) {
+      slotsEl.innerHTML = '<span class="text-muted small">Слоты не извлечены</span>';
+    } else {
+      slotsEl.innerHTML = '<div class="small text-muted mb-1">Слоты:</div>' +
+        d.slots.map(s =>
+          `<span class="badge bg-light text-dark border me-1 mb-1 slot-badge">
+            <b>${s.entity}</b>: ${s.value}
+            <span class="text-muted">(${(s.score*100).toFixed(0)}%)</span>
+          </span>`
+        ).join('');
+    }
+
+    // Сбрасываем статус сохранения при новом анализе
+    document.getElementById('save-result').textContent = '';
+
+    document.getElementById('result-area').style.display = 'block';
+  } catch(e) {
+    document.getElementById('result-error').textContent = 'Ошибка: ' + e.message;
+    document.getElementById('result-error').style.display = 'block';
+  } finally {
+    document.getElementById('spinner').style.display = 'none';
+  }
+}
+
+// ── Сохранение в ES ───────────────────────────────────────────────────────────
+async function saveTicket() {
+  const el = document.getElementById('save-result');
+  el.textContent = 'Сохранение...';
+  el.className = 'small text-muted';
+  try {
+    const r = await fetch('/api/save', {method: 'POST'});
+    const d = await r.json();
+    el.className = 'small ' + (d.ok ? 'text-success' : 'text-danger');
+    el.textContent = d.ok ? `Сохранено (ID: ${d.doc_id})` : d.message;
+  } catch(e) {
+    el.className = 'small text-danger';
+    el.textContent = 'Ошибка: ' + e.message;
+  }
+}
+
+// ── Поиск ─────────────────────────────────────────────────────────────────────
+async function searchTickets() {
+  const q = document.getElementById('search-query').value.trim();
+  if (!q) return;
+  const r = await fetch('/api/search', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({query: q})
+  });
+  const d = await r.json();
+  renderSearchResults(d.results, 'Результаты поиска');
+}
+
+async function findSimilar() {
+  const text = document.getElementById('similar-query').value.trim();
+  if (!text) return;
+  const mode = document.getElementById('mode').value;
+  const r = await fetch('/api/similar', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({text, mode})
+  });
+  const d = await r.json();
+  renderSearchResults(d.results, 'Похожие тикеты');
+}
+
+function renderSearchResults(results, title) {
+  const el = document.getElementById('search-results');
+  if (!results || results.length === 0) {
+    el.innerHTML = '<span class="text-muted small">Ничего не найдено</span>';
+    return;
+  }
+  el.innerHTML = `<div class="small fw-semibold mb-1">${title}:</div>` +
+    results.map(r => {
+      const slots = (r.slots || []).map(s => `${s.entity_name}=${s.text_value}`).join(', ') || '—';
+      return `<div class="search-result">
+        <div class="small fw-semibold">[${r.category_name}]</div>
+        <div class="small">${r.ticket_text.slice(0,80)}${r.ticket_text.length>80?'…':''}</div>
+        <div class="text-muted" style="font-size:0.75rem">
+          ${r._id ? `ID: <code>${r._id}</code> &nbsp;` : ''}Слоты: ${slots}
+        </div>
+      </div>`;
+    }).join('');
+}
+
+// ── Удаление ──────────────────────────────────────────────────────────────────
+async function deleteTicket() {
+  const id = document.getElementById('delete-id').value.trim();
+  if (!id) return;
+  if (!confirm(`Удалить тикет ${id}?`)) return;
+  const r = await fetch('/api/delete', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({doc_id: id})
+  });
+  const d = await r.json();
+  const el = document.getElementById('delete-result');
+  el.className = 'mt-1 small ' + (d.ok ? 'text-success' : 'text-danger');
+  el.textContent = d.message;
+}
+
+// ── Статистика ES ─────────────────────────────────────────────────────────────
+async function loadStats() {
+  const r = await fetch('/api/stats');
+  const d = await r.json();
+  const el = document.getElementById('stats-area');
+  if (d.error) { el.textContent = d.error; return; }
+  el.innerHTML = `<div class="mb-1">Всего тикетов: <b>${d.total}</b></div>` +
+    Object.entries(d.stats).map(([cls, s]) =>
+      `<div class="d-flex justify-content-between">
+        <span class="text-truncate" style="max-width:180px">${cls}</span>
+        <span class="text-nowrap ms-2">${s.count} &nbsp;
+          <span class="text-muted">${(s.avg_confidence*100).toFixed(0)}%</span>
+        </span>
+      </div>`
+    ).join('');
+}
+
+// ── Chroma ────────────────────────────────────────────────────────────────────
+async function chromaStats() {
+  const r = await fetch('/api/chroma/stats');
+  const d = await r.json();
+  document.getElementById('chroma-result').textContent =
+    d.error || `Тикеты: ${d.tickets} | Сущности: ${d.entities}`;
+}
+
+async function chromaImport() {
+  document.getElementById('chroma-result').textContent = 'Импорт...';
+  const r = await fetch('/api/chroma/import', {method: 'POST'});
+  const d = await r.json();
+  document.getElementById('chroma-result').textContent = d.message || d.error;
+}
+
+async function chromaIndex() {
+  document.getElementById('chroma-result').textContent = 'Индексирование...';
+  const r = await fetch('/api/chroma/index-entities', {method: 'POST'});
+  const d = await r.json();
+  document.getElementById('chroma-result').textContent = d.message || d.error;
+}
+
+// Enter для анализа
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey && e.key === 'Enter') analyzeTicket();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#176b63">
+<title>Байкал — лаборатория NLU</title><link rel="icon" href="/static/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/static/workspace.css"><script src="/static/workspace.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip-link">К содержимому</a>
+<aside class="sidebar">
+  <a class="brand" href="/" aria-label="Байкал, главная"><span class="brand-mark"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M5 23 14 9l7 10 5-7 6 11M5 28c5-4 9 4 14 0s8 2 13 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Байкал<small>ЛАБОРАТОРИЯ NLU</small></span></a>
+  <div class="nav-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+  <nav aria-label="Разделы">
+    <button class="nav-item active" data-page="analyze" aria-current="page"><span class="nav-icon">⌘</span>Проверка запросов<span class="nav-number">01</span></button>
+    <button class="nav-item" data-page="annotate"><span class="nav-icon">⌑</span>Разметка данных<span class="nav-number">02</span></button>
+    <button class="nav-item" data-page="train"><span class="nav-icon">↗</span>Обучение моделей<span class="nav-number">03</span></button>
+    <button class="nav-item" data-page="storage"><span class="nav-icon">▤</span>Хранилище</button>
+  </nav>
+  <div class="sidebar-note"><span class="note-orbit">◎</span><strong>От запроса к данным</strong><p>Проверьте результат, исправьте разметку и используйте примеры для обучения.</p></div>
+  <div class="sidebar-bottom"><span class="status-dot" id="connection-dot"></span><span id="connection-label">Подключение…</span><span class="version">v2.0</span></div>
+</aside>
+<div class="workspace">
+  <header class="topbar"><div>Исследование языка<span class="breadcrumb">/</span><strong id="page-crumb">Проверка запросов</strong></div><span class="local-badge"><span class="status-dot ok"></span>Локальная лаборатория</span></header>
+  <main id="main">
+    <section id="page-analyze" class="page">
+      <div class="page-heading"><div><p class="eyebrow">01 / ПРОВЕРКА МОДЕЛИ</p><h1>Что модель поняла?</h1><p class="subtitle">Введите запрос и посмотрите, как модель определила его смысл и сущности.</p></div><span class="heading-symbol" aria-hidden="true">⌘</span></div>
+      <div class="analysis-grid"><div class="input-column">
+        <section class="panel composer"><div class="panel-heading"><h2>Ваш запрос</h2><span class="small muted" id="char-count">0 / 6000</span></div>
+          <label class="sr-only" for="ticket-text">Текст запроса</label><textarea id="ticket-text" maxlength="6000" rows="4" placeholder="Например: где встречается байкальская нерпа рядом с Иркутском?"></textarea>
+          <div class="examples"><span class="field-label">ПОПРОБУЙТЕ ПРИМЕР</span><div class="chip-row"><button class="example-chip" data-example="Расскажи про байкальскую нерпу">Описание вида ↗</button><button class="example-chip" data-example="Где встречается байкальская нерпа рядом с Иркутском?">Вид и место ↗</button><button class="example-chip" data-example="Покажи фотографию байкальского омуля зимой">Фото зимой ↗</button></div></div>
+          <div class="composer-bottom"><div class="mode-field"><label for="mode">Модель обработки</label><select id="mode"><option value="2">BERT · по схеме запроса</option><option value="1">GLiNER · все сущности</option><option value="3">Языковая модель · LLM</option></select></div><button class="button primary" id="analyze-button">Разобрать запрос <span aria-hidden="true">↗</span></button></div>
+          <div class="composer-footer"><span id="model-label">Проверяем доступность моделей…</span><span>Ctrl + Enter</span></div>
+        </section>
+        <div id="analyze-error" class="notice error" role="alert" hidden></div>
+        <section class="panel result-panel" id="result-panel" aria-live="polite">
+          <div class="empty-result" id="empty-result"><div class="empty-icon">⌑</div><h2>Здесь появится разбор</h2><p>Модель определит класс запроса и выделит названия видов, места и другие сущности.</p><div class="legend"><span><i class="legend-dot object"></i>Название вида</span><span><i class="legend-dot location"></i>Место</span><span><i class="legend-dot feature"></i>Признак</span></div></div>
+          <div id="analysis-result" hidden><div class="panel-heading"><h2>Результат разбора</h2><span class="pill neutral" id="analysis-time"></span></div>
+            <div class="classification"><div><span class="field-label">КЛАСС ЗАПРОСА</span><h3 id="result-class"></h3><p id="result-description"></p></div><div class="confidence"><strong id="result-confidence"></strong><span>оценка модели</span></div></div>
+            <div class="highlighted-text" id="highlighted-text"></div><div class="legend"><span><i class="legend-dot object"></i>Название вида</span><span><i class="legend-dot location"></i>Место</span><span><i class="legend-dot feature"></i>Признак</span></div>
+            <div id="result-slots" class="slot-list"></div><div class="result-actions"><button class="button primary" id="correct-button">Проверить и разметить <span>→</span></button><button class="button subtle" id="download-result">Скачать JSON ↓</button><button class="button subtle" id="save-ticket">В хранилище</button></div><p class="helper">Оценка модели помогает сравнивать результаты; она не гарантирует правильность ответа.</p>
+          </div>
+        </section>
+      </div><aside class="context-column">
+        <section class="panel guide-card"><span class="field-label">ФОКУС ПРОВЕРКИ</span><h2>Вид или место?</h2><p>«Байкальская нерпа» — название животного. «Байкальск» — город. Проверьте, что модель различает их в контексте.</p><div class="guide-example"><span class="entity-tag object">байкальская нерпа</span><span class="arrow-down">→</span><span>Название вида</span></div><div class="guide-example"><span class="entity-tag location">рядом с Иркутском</span><span class="arrow-down">→</span><span>Место</span></div></section>
+        <section class="panel"><div class="panel-heading"><h2>Недавние запросы</h2><span class="small muted">на этом устройстве</span></div><div id="recent-queries" class="recent-list"><p class="muted small">Пока нет запросов</p></div></section>
+        <div class="quiet-note"><span>↗</span><p>Нашли ошибку? Исправленный пример можно сохранить в набор данных для следующего обучения.</p></div>
+      </aside></div>
+    </section>
+    <section id="page-annotate" class="page" hidden>
+      <div class="page-heading"><div><p class="eyebrow">02 / ПРОВЕРЕННЫЕ ПРИМЕРЫ</p><h1>Исправить. Сохранить. Научить.</h1><p class="subtitle">Здесь вы задаёте правильный ответ. Только проверенные примеры попадут в датасет.</p></div><span class="pill neutral" id="annotation-count">0 примеров</span></div>
+      <div class="annotation-grid"><section class="panel"><div class="panel-heading"><h2>Разметка запроса</h2><button class="button subtle small-button" id="new-annotation">Новый пример</button></div>
+        <label for="annotation-text">Исходный текст</label><textarea id="annotation-text" rows="3" maxlength="6000" placeholder="Введите фразу или перенесите результат из проверки"></textarea>
+        <label for="annotation-category">Правильный класс</label><select id="annotation-category"></select>
+        <div class="annotation-instructions"><strong>Выделите слова в тексте ниже</strong><p>Затем нажмите на тип сущности. Выделяйте каждое название целиком, включая прилагательные.</p></div>
+        <div id="annotation-preview" class="highlighted-text selection-area" tabindex="0" aria-label="Текст для выделения сущностей">Введите текст выше</div>
+        <details><summary>Выбрать фрагмент без выделения мышью</summary><label for="annotation-fragment">Фрагмент из исходного текста</label><input id="annotation-fragment" placeholder="Например: байкальская нерпа"><label for="fragment-occurrence">Вхождение в тексте</label><select id="fragment-occurrence"></select></details>
+        <div class="chip-row entity-buttons" id="entity-buttons"></div><div class="selection-hint" id="selection-hint" role="status">Сначала выделите фрагмент текста</div><div id="annotation-spans" class="slot-list"></div>
+        <label class="checkbox-label"><input type="checkbox" id="reviewed"><span>Я проверил класс и все сущности, включая пропущенные моделью</span></label>
+        <div class="result-actions"><button class="button primary" id="save-annotation">Сохранить проверенный пример <span>✓</span></button><button class="button subtle" id="clear-spans">Снять выделения</button></div><div id="annotation-message" role="status" hidden></div>
+      </section><div><section class="panel" id="information-model-panel" hidden><div class="panel-heading"><h2>Информационная модель</h2><span class="pill neutral">frame / category / entity</span></div><p id="information-model-summary" class="helper"></p><p class="helper">Фразы с надёжной категорией уже привязаны к модели. Остальные сохраняют исходную BIO-разметку и ждут проверки.</p><div class="result-actions"><button class="button primary" id="review-imported">Следующая фраза из BIO →</button><a class="button subtle" href="/api/information-model/export">Скачать BIO из модели ↓</a></div></section><section class="panel"><div class="panel-heading"><h2>Ваш набор данных</h2><a class="button subtle small-button" href="/api/annotations/export">Скачать ZIP ↓</a></div><p class="helper">Архив содержит классификацию и отдельные BIO-датасеты сущностей. Повторное сохранение той же фразы обновляет её разметку.</p><div class="annotation-records" id="annotation-records"></div></section><div class="quiet-note"><span>◎</span><p>Сохранение примера ещё не меняет модель. Чтобы обновить веса, запустите отдельное обучение.</p></div></div></div>
+    </section>
+    <section id="page-train" class="page" hidden>
+      <div class="page-heading"><div><p class="eyebrow">03 / НОВАЯ ВЕРСИЯ МОДЕЛИ</p><h1>Обучение под контролем</h1><p class="subtitle">Выберите модель и данные. Следите за ходом обучения в журнале.</p></div></div>
+      <div class="notice info"><strong>Веб-интерфейс запускает обучение на вашем компьютере.</strong><p>«Текущие веса» продолжают обучение сохранённой модели. «Базовая модель» начинает с исходной предобученной сети. Новая версия сохраняется отдельно и не подменяет работающую модель автоматически.</p></div>
+      <div class="training-grid"><section class="panel"><div class="panel-heading"><h2>Параметры запуска</h2><span class="pill neutral">Новая версия</span></div>
+        <label for="train-task">Что обучаем</label><select id="train-task"><option value="classifier">Классификатор запросов</option><option value="OBJECT_NAME">Названия видов · OBJECT_NAME</option><option value="LOCATION">Места · LOCATION</option><option value="FEATURE">Признаки · FEATURE</option><option value="cross_encoder">Ранжирование · CrossEncoder</option></select>
+        <label for="train-dataset">Набор данных</label><select id="train-dataset"></select><p id="dataset-description" class="helper"></p>
+        <div class="two-fields"><div><label for="train-source">Исходная модель</label><select id="train-source"><option value="current">Текущие локальные веса</option><option value="base">Базовая модель</option></select></div><div><label for="train-epochs">Число эпох</label><input type="number" id="train-epochs" min="1" max="30" value="3"></div></div>
+        <p class="helper">Эпоха — один проход по обучающей части данных. Больше эпох не всегда означает лучшее качество.</p><div id="training-dependencies" class="notice warning" hidden></div><button class="button primary full-width" id="start-training">Запустить обучение <span>↗</span></button><div id="training-error" class="notice error" role="alert" hidden></div>
+      </section><section class="panel training-log-panel"><div class="panel-heading"><h2>Журнал обучения</h2><span class="pill neutral" id="training-status">Ожидание</span></div><p id="training-output" class="helper">После запуска здесь появится путь к новой модели.</p><pre id="training-log" tabindex="0" aria-label="Журнал обучения">Выберите параметры слева и запустите обучение.
+
+Текущие модели продолжат работать с прежними весами.</pre><p class="helper">Подготовка модели и первая эпоха могут занять время. Журнал обновляется автоматически; закрытие вкладки не останавливает процесс.</p></section></div>
+    </section>
+    <section id="page-storage" class="page" hidden>
+      <div class="page-heading"><div><p class="eyebrow">ДАННЫЕ / ХРАНИЛИЩЕ</p><h1>Сохранённые запросы</h1><p class="subtitle">Поиск и обслуживание подключённых хранилищ вынесены в отдельный раздел.</p></div></div>
+      <div class="storage-status"><span class="pill neutral" id="es-status">Elasticsearch · проверяем</span><span class="pill neutral" id="chroma-status">Chroma · проверяем</span></div>
+      <div class="annotation-grid"><section class="panel"><h2>Поиск запросов</h2><label for="search-query">Текст для поиска</label><div class="inline-field"><input id="search-query" placeholder="Название вида, место или фраза"><button class="button primary" id="search-button" data-needs="es">Найти</button></div><button class="button subtle" id="similar-button" data-needs="es">Найти похожие по текущей модели</button><div id="search-results" aria-live="polite"></div></section><section class="panel"><h2>Состояние хранилищ</h2><div class="chip-row storage-actions"><button class="button secondary" data-api="/api/stats" data-needs="es">Статистика запросов</button><button class="button secondary" data-api="/api/chroma/stats" data-needs="chroma">Статистика Chroma</button><button class="button secondary" data-api="/api/chroma/import" data-method="POST" data-needs="both">Импорт из Elasticsearch</button><button class="button secondary" data-api="/api/chroma/index-entities" data-method="POST" data-needs="chroma">Индексировать сущности</button></div><pre id="storage-output" class="storage-output">Здесь появится результат операции.</pre><details><summary>Удаление записи</summary><label for="delete-id">Идентификатор записи</label><div class="inline-field"><input id="delete-id" placeholder="ID записи"><button class="button danger" id="delete-button" data-needs="es">Удалить</button></div></details></section></div>
+    </section>
+    <footer class="page-footer"><span>Байкал / лаборатория понимания запросов</span><span>Проверка → разметка → обучение</span></footer>
+  </main>
+</div><div class="toast" id="toast" role="status" hidden></div>
+</body></html>

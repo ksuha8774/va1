@@ -1,0 +1,1633 @@
+[
+  {
+    "name": "ACTION",
+    "values": [
+      {
+        "value": "провести",
+        "code": "CONDUCT",
+        "synonyms": [
+          "проводить",
+          "перепровести"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "записать",
+        "code": "SAVE",
+        "synonyms": [
+          "сохранить",
+          "не записывается"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "удалить",
+        "code": "DELETE",
+        "synonyms": [
+          "удалять",
+          "не удаляется"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "открыть",
+        "code": "OPEN",
+        "synonyms": [
+          "открывать",
+          "не открывается"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "создать",
+        "code": "CREATE",
+        "synonyms": [
+          "создавать",
+          "не формируется"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "отменить",
+        "code": "CANCEL",
+        "synonyms": [
+          "отменять"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "заполнить",
+        "code": "FILL",
+        "synonyms": [
+          "заполнять",
+          "не заполняется"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "выбрать",
+        "code": "SELECT",
+        "synonyms": [
+          "выбирать",
+          "не выбирается",
+          "не могу выбрать"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "DOCUMENT",
+    "values": [
+      {
+        "value": "счет-фактура",
+        "code": "SF",
+        "synonyms": [
+          "счет фактура",
+          "счёт-фактура",
+          "с/ф",
+          "с-ф",
+          "СФ"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "накладная",
+        "code": "NAKL",
+        "synonyms": [
+          "накладн.",
+          "торговая накладная",
+          "товарная накладная",
+          "ТОРГ-12"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "акт",
+        "code": "ACT",
+        "synonyms": [
+          "акт выполненных работ",
+          "акт сверки",
+          "акт об оказании услуг"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "поступление",
+        "code": "POST",
+        "synonyms": [
+          "поступление товаров",
+          "поступление услуг",
+          "приходный документ",
+          "приход"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "реализация",
+        "code": "REAL",
+        "synonyms": [
+          "реализация товаров",
+          "реализация услуг",
+          "расходный документ"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "счет",
+        "code": "SCHET",
+        "synonyms": [
+          "счёт",
+          "счет на оплату"
+        ],
+        "patterns": [],
+        "priority": 2
+      }
+    ]
+  },
+  {
+    "name": "PERIOD",
+    "values": [
+      {
+        "value": "прошлый период",
+        "code": "PREV",
+        "synonyms": [
+          "прошлый год",
+          "предыдущий период",
+          "прошлые периоды",
+          "прошедший период"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "январь",
+        "code": "JAN",
+        "synonyms": [
+          "янв",
+          "янв."
+        ],
+        "patterns": [],
+        "priority": 2
+      },
+      {
+        "value": "февраль",
+        "code": "FEB",
+        "synonyms": [
+          "фев",
+          "фев.",
+          "февр"
+        ],
+        "patterns": [],
+        "priority": 2
+      },
+      {
+        "value": "март",
+        "code": "MAR",
+        "synonyms": [
+          "мар",
+          "мар."
+        ],
+        "patterns": [],
+        "priority": 2
+      },
+      {
+        "value": "апрель",
+        "code": "APR",
+        "synonyms": [
+          "апр",
+          "апр."
+        ],
+        "patterns": [],
+        "priority": 2
+      },
+      {
+        "value": "май",
+        "code": "MAY",
+        "synonyms": [],
+        "patterns": [],
+        "priority": 2
+      },
+      {
+        "value": "июнь",
+        "code": "JUN",
+        "synonyms": [
+          "июн",
+          "июн."
+        ],
+        "patterns": [],
+        "priority": 2
+      },
+      {
+        "value": "июль",
+        "code": "JUL",
+        "synonyms": [
+          "июл",
+          "июл."
+        ],
+        "patterns": [],
+        "priority": 2
+      },
+      {
+        "value": "август",
+        "code": "AUG",
+        "synonyms": [
+          "авг",
+          "авг."
+        ],
+        "patterns": [],
+        "priority": 2
+      },
+      {
+        "value": "сентябрь",
+        "code": "SEP",
+        "synonyms": [
+          "сент",
+          "сен",
+          "сент."
+        ],
+        "patterns": [],
+        "priority": 2
+      },
+      {
+        "value": "октябрь",
+        "code": "OCT",
+        "synonyms": [
+          "окт",
+          "окт."
+        ],
+        "patterns": [],
+        "priority": 2
+      },
+      {
+        "value": "ноябрь",
+        "code": "NOV",
+        "synonyms": [
+          "нояб",
+          "ноя",
+          "нояб."
+        ],
+        "patterns": [],
+        "priority": 2
+      },
+      {
+        "value": "декабрь",
+        "code": "DEC",
+        "synonyms": [
+          "дек",
+          "дек."
+        ],
+        "patterns": [],
+        "priority": 2
+      }
+    ]
+  },
+  {
+    "name": "AMOUNT",
+    "values": [
+      {
+        "value": "сумма",
+        "code": "SUM",
+        "synonyms": [
+          "сумма документа",
+          "итоговая сумма"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "отклонение",
+        "code": "DEV",
+        "synonyms": [
+          "сумма отклонения",
+          "расхождение по сумме"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "REPORT_OBJECT",
+    "values": [
+      {
+        "value": "ОСВ",
+        "code": "OSV",
+        "synonyms": [
+          "оборотно-сальдовая ведомость",
+          "оборотка"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "отчет по продажам",
+        "code": "SALES",
+        "synonyms": [
+          "продажи",
+          "отчёт продаж"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "план продаж",
+        "code": "PLAN",
+        "synonyms": [
+          "план-факт"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "комиссионный отчет",
+        "code": "COMM",
+        "synonyms": [
+          "отчёт комиссионера"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "управленческий баланс",
+        "code": "BALANCE",
+        "synonyms": [
+          "баланс"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "универсальный отчет",
+        "code": "UNIV",
+        "synonyms": [
+          "универсальный отчёт"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "ERROR_TYPE",
+    "values": [
+      {
+        "value": "задвоение",
+        "code": "DUPL",
+        "synonyms": [
+          "дубль",
+          "задваивается"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "зависание",
+        "code": "HANG",
+        "synonyms": [
+          "зависает",
+          "завис"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "блокировка",
+        "code": "BLOCK",
+        "synonyms": [
+          "заблокировано",
+          "запрет"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "ошибка проведения",
+        "code": "CONDUCT_ERR",
+        "synonyms": [
+          "не проводится"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "некорректные данные",
+        "code": "WRONG_DATA",
+        "synonyms": [
+          "неверные данные",
+          "расхождение"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "DUPLICATE_OBJECT",
+    "values": [
+      {
+        "value": "дублируются строки",
+        "code": "ROWS",
+        "synonyms": [
+          "задваиваются строки",
+          "дублирующиеся строки"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "задваивается",
+        "code": "DUPL",
+        "synonyms": [
+          "задвоилось",
+          "задвоение"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "один и тот же клиент",
+        "code": "CLIENT",
+        "synonyms": [
+          "дублирующийся контрагент",
+          "один и тот же контрагент"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "один и тот же сотрудник",
+        "code": "EMPLOYEE",
+        "synonyms": [
+          "дублирующийся сотрудник"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "CONTROL_TYPE",
+    "values": [
+      {
+        "value": "контроль по заказу",
+        "code": "ORDER",
+        "synonyms": [
+          "по заказу"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "контроль остатков",
+        "code": "STOCK",
+        "synonyms": [
+          "по остаткам"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "контроль оплаты",
+        "code": "PAYMENT",
+        "synonyms": [
+          "по оплате"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "контроль отгрузки",
+        "code": "SHIP",
+        "synonyms": [
+          "по отгрузке"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "контроль дат",
+        "code": "DATE",
+        "synonyms": [
+          "по датам"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "ERROR_MSG",
+    "values": [
+      {
+        "value": "Не удалось записать объект",
+        "code": "SAVE_ERR",
+        "synonyms": [
+          "не записывается объект"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "Нарушение прав доступа к закрытому периоду",
+        "code": "ACCESS_ERR",
+        "synonyms": [
+          "период закрыт для изменений",
+          "Период закрыт для изменений"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "Превышен лимит запросов",
+        "code": "LIMIT_ERR",
+        "synonyms": [
+          "лимит запросов превышен"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "Сработал системный контроль",
+        "code": "CTRL_ERR",
+        "synonyms": [
+          "системный контроль сработал"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "Сумма не совпадает с основанием",
+        "code": "SUM_ERR",
+        "synonyms": [
+          "сумма не совпадает"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "Товар не найден в базе",
+        "code": "ITEM_ERR",
+        "synonyms": [
+          "номенклатура не найдена"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "Штрихкод не найден",
+        "code": "BC_ERR",
+        "synonyms": [
+          "штрихкод не читается",
+          "штрихкод не распознан"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "Контроль по заказу: превышено количество",
+        "code": "ORD_ERR",
+        "synonyms": [
+          "превышено количество по заказу"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "система зависла",
+        "code": "HANG_ERR",
+        "synonyms": [
+          "система не отвечает",
+          "зависла система"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "QUANTITY",
+    "values": [
+      {
+        "value": "массово",
+        "code": "BULK",
+        "synonyms": [
+          "массовое",
+          "массовой",
+          "массовую",
+          "групповая обработка"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "все документы",
+        "code": "ALL",
+        "synonyms": [
+          "все",
+          "всех документов"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "50 трек-номеров",
+        "code": "TRACK",
+        "synonyms": [
+          "трек-номера",
+          "трек номера"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "100 документов",
+        "code": "DOCS",
+        "synonyms": [
+          "несколько документов",
+          "много документов"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "ORDER_MAIN",
+    "values": [
+      {
+        "value": "основной заказ",
+        "code": "MAIN",
+        "synonyms": [
+          "основного заказа",
+          "основному заказу",
+          "головной заказ",
+          "родительский заказ"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "основную часть заказа",
+        "code": "PART",
+        "synonyms": [
+          "основная часть заказа",
+          "основную часть"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "ORDER_LINKED",
+    "values": [
+      {
+        "value": "связанный заказ",
+        "code": "LINKED",
+        "synonyms": [
+          "связанного заказа",
+          "привязанный заказ",
+          "дочерний заказ"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "заказ на доставку",
+        "code": "DELIVERY",
+        "synonyms": [
+          "заказа на доставку",
+          "заказов на доставку"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "заказ на комплектующие",
+        "code": "PARTS",
+        "synonyms": [
+          "связанный заказ на комплектующие"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "доп. заказ",
+        "code": "EXTRA",
+        "synonyms": [
+          "дополнительный заказ"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "FEATURE_REQUEST",
+    "values": [
+      {
+        "value": "быстрый фильтр",
+        "code": "FILTER",
+        "synonyms": [
+          "фильтр",
+          "быстрый отбор"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "галочку",
+        "code": "CHECK",
+        "synonyms": [
+          "галочка",
+          "чекбокс",
+          "флаг",
+          "галочку Срочно"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "кнопку Выбрать все",
+        "code": "SEL_ALL",
+        "synonyms": [
+          "кнопка выбрать все"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "кнопку Экспорт в Excel",
+        "code": "EXPORT",
+        "synonyms": [
+          "кнопка экспорт",
+          "экспорт в Excel",
+          "выгрузку в Excel"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "колонку со статусом",
+        "code": "COL_STS",
+        "synonyms": [
+          "колонку",
+          "столбец",
+          "столбец со статусом",
+          "колонку с информацией"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "индикатор статуса",
+        "code": "INDIC",
+        "synonyms": [
+          "подсветку просроченных",
+          "подсветку статуса"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "поле Комментарий",
+        "code": "COMMENT",
+        "synonyms": [
+          "поле комментарий",
+          "поле для комментария",
+          "поле"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "подсказку",
+        "code": "HINT",
+        "synonyms": [
+          "всплывающую подсказку"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "UI_ELEMENT",
+    "values": [
+      {
+        "value": "столбец",
+        "code": "COL",
+        "synonyms": [
+          "колонка",
+          "поле"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "галочка",
+        "code": "CHECK",
+        "synonyms": [
+          "флаг",
+          "чекбокс"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "кнопка",
+        "code": "BTN",
+        "synonyms": [
+          "кнопку",
+          "нажать кнопку"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "вкладка",
+        "code": "TAB",
+        "synonyms": [
+          "закладка"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "фильтр",
+        "code": "FILTER",
+        "synonyms": [
+          "отбор"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "список",
+        "code": "LIST",
+        "synonyms": [
+          "выпадающий список"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "UI_LOCATION",
+    "values": [
+      {
+        "value": "в шапке",
+        "code": "HEAD",
+        "synonyms": [
+          "шапка документа"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "в табличной части",
+        "code": "TABLE",
+        "synonyms": [
+          "табличная часть"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "в форме",
+        "code": "FORM",
+        "synonyms": [
+          "форма документа"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "в списке",
+        "code": "LIST",
+        "synonyms": [
+          "журнал"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "в настройках",
+        "code": "SETTINGS",
+        "synonyms": [
+          "настройки"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "PURPOSE",
+    "values": [
+      {
+        "value": "чтобы не открывать каждый документ",
+        "code": "NO_OPEN",
+        "synonyms": [
+          "не открывая каждый документ"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "чтобы быстро отправлять",
+        "code": "FAST_SND",
+        "synonyms": [
+          "для быстрой отправки",
+          "без перехода в отчеты"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "выделить сразу несколько заявок",
+        "code": "MULTI",
+        "synonyms": [
+          "отметить несколько заявок",
+          "выбрать несколько"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "чтобы сразу видеть статус",
+        "code": "STATUS",
+        "synonyms": [
+          "видеть статус сразу",
+          "чтобы не пропускать"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "отправить на согласование",
+        "code": "APPROVE",
+        "synonyms": [
+          "чтобы отправить на согласование одной кнопкой",
+          "на согласование"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "DOCUMENT_SOURCE",
+    "values": [
+      {
+        "value": "заказ покупателя",
+        "code": "CUST_ORD",
+        "synonyms": [
+          "заказ клиента"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "заказ поставщику",
+        "code": "SUPP_ORD",
+        "synonyms": [
+          "заказ поставщика"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "счет на оплату",
+        "code": "INVOICE",
+        "synonyms": [
+          "счёт на оплату"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "договор",
+        "code": "CONTRACT",
+        "synonyms": [
+          "контракт"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "DOCUMENT_TARGET",
+    "values": [
+      {
+        "value": "реализация",
+        "code": "REAL",
+        "synonyms": [
+          "реализация товаров"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "поступление",
+        "code": "POST",
+        "synonyms": [
+          "поступление товаров"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "счет-фактура",
+        "code": "SF",
+        "synonyms": [
+          "счёт-фактура",
+          "СФ"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "приобретение",
+        "code": "ACQUIRE",
+        "synonyms": [
+          "документ приобретения"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "платежное поручение",
+        "code": "PAY_ORD",
+        "synonyms": [
+          "платёжка"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "ORDER_REF",
+    "values": [
+      {
+        "value": "на основании заказа поставщику",
+        "code": "SUPP_BASE",
+        "synonyms": [
+          "на основании заказа поставщика",
+          "заказу поставщику"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "на основании",
+        "code": "BASE",
+        "synonyms": [
+          "на основании заказа",
+          "на основание"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "заказу клиенту",
+        "code": "CUST_REF",
+        "synonyms": [
+          "заказа клиента",
+          "заказу покупателя"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "PAYMENT_OBJECT",
+    "values": [
+      {
+        "value": "этап оплаты",
+        "code": "STAGE",
+        "synonyms": [
+          "этап",
+          "этап графика"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "график оплаты",
+        "code": "SCHEDULE",
+        "synonyms": [
+          "график платежей"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "плановый платеж",
+        "code": "PLANNED",
+        "synonyms": [
+          "план оплаты"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "STATUS_FROM",
+    "values": [
+      {
+        "value": "не согласован",
+        "code": "NOT_APPR",
+        "synonyms": [
+          "не утверждён",
+          "новый"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "на согласовании",
+        "code": "IN_APPR",
+        "synonyms": [
+          "на утверждении"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "отклонён",
+        "code": "REJECTED",
+        "synonyms": [
+          "отказано"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "STATUS_TO",
+    "values": [
+      {
+        "value": "согласован",
+        "code": "APPROVED",
+        "synonyms": [
+          "утверждён",
+          "подтверждён"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "отклонён",
+        "code": "REJECTED",
+        "synonyms": [
+          "отказано"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "закрыт",
+        "code": "CLOSED",
+        "synonyms": [
+          "завершён"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "DEVIATION_VALUE",
+    "values": [
+      {
+        "value": "20%",
+        "code": "PCT",
+        "synonyms": [
+          "на 20%",
+          "20 процентов",
+          "двадцать процентов"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "в минус",
+        "code": "NEG",
+        "synonyms": [
+          "всё в минус",
+          "отрицательные отклонения",
+          "уходит в минус"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "задваивает плановые суммы",
+        "code": "DOUBLE",
+        "synonyms": [
+          "задваиваются суммы",
+          "дублирует плановые суммы"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "нули",
+        "code": "ZERO",
+        "synonyms": [
+          "нулевые значения",
+          "показывает нули",
+          "везде нули"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "огромные отклонения",
+        "code": "LARGE",
+        "synonyms": [
+          "большие отклонения",
+          "значительные отклонения"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "PRICE_OBJECT",
+    "values": [
+      {
+        "value": "розничная цена",
+        "code": "RETAIL",
+        "synonyms": [
+          "розница"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "закупочная цена",
+        "code": "PURCHASE",
+        "synonyms": [
+          "цена поставщика"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "переоценка",
+        "code": "REEVAL",
+        "synonyms": [
+          "обновление цен"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "прайс-лист",
+        "code": "PRICELIST",
+        "synonyms": [
+          "прайс"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "DEVICE",
+    "values": [
+      {
+        "value": "касса",
+        "code": "CASH",
+        "synonyms": [
+          "кассовый аппарат",
+          "кассе"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "ККТ",
+        "code": "KKT",
+        "synonyms": [
+          "ккт"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "терминал",
+        "code": "TERM",
+        "synonyms": [
+          "кассовый терминал"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "сканер",
+        "code": "SCAN",
+        "synonyms": [
+          "сканер штрихкодов"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "фронт-офис",
+        "code": "FRONT",
+        "synonyms": [
+          "фронтол"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "принтер этикеток",
+        "code": "PRINTER",
+        "synonyms": [
+          "принтер"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "SYSTEM",
+    "values": [
+      {
+        "value": "1С",
+        "code": "1C",
+        "synonyms": [
+          "1с"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "WMS",
+        "code": "WMS",
+        "synonyms": [
+          "система WMS"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "ERP",
+        "code": "ERP",
+        "synonyms": [
+          "система ERP"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "УТ",
+        "code": "UT",
+        "synonyms": [
+          "управление торговлей"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "Розница",
+        "code": "RETAIL",
+        "synonyms": [
+          "конфигурация Розница"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "CRM",
+        "code": "CRM",
+        "synonyms": [
+          "система CRM"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "TIME_REF",
+    "values": [
+      {
+        "value": "вчера",
+        "code": "YESTERDAY",
+        "synonyms": [
+          "вчера вечером"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "сегодня",
+        "code": "TODAY",
+        "synonyms": [
+          "с утра"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "после обновления",
+        "code": "AFTER_UPD",
+        "synonyms": [
+          "после обновления системы"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "несколько дней",
+        "code": "FEW_DAYS",
+        "synonyms": [
+          "пару дней"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "давно",
+        "code": "LONG_AGO",
+        "synonyms": [
+          "давно не работает"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "PERSON_OBJECT",
+    "values": [
+      {
+        "value": "сотрудник",
+        "code": "EMPLOYEE",
+        "synonyms": [
+          "работник",
+          "пользователь"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "менеджер",
+        "code": "MANAGER",
+        "synonyms": [],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "бухгалтер",
+        "code": "ACCOUNTANT",
+        "synonyms": [
+          "бухгалтерия"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "кладовщик",
+        "code": "STOREKEEPER",
+        "synonyms": [
+          "работник склада"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "контрагент",
+        "code": "CONTRACTOR",
+        "synonyms": [
+          "поставщик",
+          "покупатель"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "физическое лицо",
+        "code": "INDIVIDUAL",
+        "synonyms": [
+          "физлицо"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "BARCODE_OBJECT",
+    "values": [
+      {
+        "value": "штрихкод",
+        "code": "BARCODE",
+        "synonyms": [
+          "штрихкоды",
+          "баркод"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "QR-код",
+        "code": "QR",
+        "synonyms": [
+          "QR код"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "код товара",
+        "code": "ITEM_CODE",
+        "synonyms": [
+          "артикул"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  },
+  {
+    "name": "REQUISITE",
+    "values": [
+      {
+        "value": "ИНН",
+        "code": "INN",
+        "synonyms": [
+          "инн",
+          "идентификационный номер"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "КПП",
+        "code": "KPP",
+        "synonyms": [
+          "кпп"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "ОГРН",
+        "code": "OGRN",
+        "synonyms": [
+          "огрн"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "адрес",
+        "code": "ADDR",
+        "synonyms": [
+          "юридический адрес",
+          "фактический адрес"
+        ],
+        "patterns": [],
+        "priority": 1
+      },
+      {
+        "value": "наименование",
+        "code": "NAME",
+        "synonyms": [
+          "название организации",
+          "наименование контрагента"
+        ],
+        "patterns": [],
+        "priority": 1
+      }
+    ]
+  }
+]

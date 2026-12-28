@@ -1,0 +1,720 @@
+[
+  {
+    "query": "Дзинь, это я к тебе заглянула поздороваться.",
+    "category": "GREETING",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Вечер в хату!",
+    "category": "GREETING",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Поздоровались бы, раз случай нас свёл.",
+    "category": "GREETING",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Всей нашей семье от меня привет, а тебе отдельно здравствуй!",
+    "category": "GREETING",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Вы уже здесь? Тогда здравствуйте.",
+    "category": "GREETING",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Разбегаемся!",
+    "category": "FAREWELL",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Час пробил, мне пора сворачивать беседу.",
+    "category": "FAREWELL",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Кланяюсь и исчезаю из чата.",
+    "category": "FAREWELL",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Меня зовут ужинать, на этом мы с вами расстаёмся.",
+    "category": "FAREWELL",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Уношу ноги, приятной тебе дальнейшей смены!",
+    "category": "FAREWELL",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Мерси!",
+    "category": "GRATITUDE",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Вот на этом отдельное тебе спасибо за твоё терпение.",
+    "category": "GRATITUDE",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Моей признательности за твою поддержку нет предела.",
+    "category": "GRATITUDE",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Очень выручило твоё участие, я это ценю.",
+    "category": "GRATITUDE",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Нынешний разговор сложился благодаря тебе.",
+    "category": "GRATITUDE",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Представься.",
+    "category": "IDENTITY",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Как к вам тут обращаться по имени?",
+    "category": "IDENTITY",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Ты живой оператор на другой стороне экрана или цифровой собеседник?",
+    "category": "IDENTITY",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Спрошу из любопытства: кем ты себя здесь считаешь?",
+    "category": "IDENTITY",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Скажи, под каким именем тебя знают посетители.",
+    "category": "IDENTITY",
+    "kind": "small_talk"
+  },
+  {
+    "query": "На что тебя хватит?",
+    "category": "CAPABILITIES",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Назови границы той работы, которую можешь выполнить для человека.",
+    "category": "CAPABILITIES",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Ты ограничен ответами в чате или берёшь задачи за пределами переписки?",
+    "category": "CAPABILITIES",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Хотелось бы понять, какие поручения вам можно доверить без дополнительной помощи.",
+    "category": "CAPABILITIES",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Твои полномочия тут какие?",
+    "category": "CAPABILITIES",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Чей ты продукт?",
+    "category": "CREATOR",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Укажи происхождение программы и того, кто руководил её разработкой.",
+    "category": "CREATOR",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Назови учреждение, ответственное за твоё появление.",
+    "category": "CREATOR",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Допустим, я хочу сослаться на работу твоих авторов: кто они?",
+    "category": "CREATOR",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Интересует человек, благодаря которому ты появился на свет.",
+    "category": "CREATOR",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Не хандришь?",
+    "category": "WELLBEING",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Ты не приуныл после стольких вопросов подряд?",
+    "category": "WELLBEING",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Как ты себя переносишь сегодня в роли собеседника?",
+    "category": "WELLBEING",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Всё ладится у тебя лично?",
+    "category": "WELLBEING",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Хочется узнать, как у тебя сегодня обстоит жизнь после нашего прошлого разговора.",
+    "category": "WELLBEING",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Где тут учат задавать тебе вопросы?",
+    "category": "GENERAL_HELP",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Объясни последовательность действий для человека, который впервые пишет в это окно.",
+    "category": "GENERAL_HELP",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Дай пару советов, как лучше вести переписку именно с этим помощником.",
+    "category": "GENERAL_HELP",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Куда новичку нажать, чтобы сформулированный вопрос дошёл до тебя?",
+    "category": "GENERAL_HELP",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Что поменять в способе общения с тобой, чтобы мои сообщения были понятны?",
+    "category": "GENERAL_HELP",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Моё почтение твоему мастерству.",
+    "category": "COMPLIMENT",
+    "kind": "small_talk"
+  },
+  {
+    "query": "У тебя завидная способность объяснять запутанное.",
+    "category": "COMPLIMENT",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Ты показал класс в этом разговоре, мне понравилось.",
+    "category": "COMPLIMENT",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Вы как собеседник приятно удивили своей выдержкой.",
+    "category": "COMPLIMENT",
+    "kind": "small_talk"
+  },
+  {
+    "query": "С таким терпеливым помощником одно удовольствие работать!",
+    "category": "COMPLIMENT",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Разочаровал.",
+    "category": "COMPLAINT",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Ты опять ответил совсем про другое, это никуда не годится.",
+    "category": "COMPLAINT",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Вы потратили моё время длинным объяснением, которое никак не отвечает на вопрос.",
+    "category": "COMPLAINT",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Твоё отношение к моим вопросам неприемлемо.",
+    "category": "COMPLAINT",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Больше всего меня раздражает, что ты раз за разом меня перебиваешь своим ответом.",
+    "category": "COMPLAINT",
+    "kind": "small_talk"
+  },
+  {
+    "query": "Сколько лет живёт снежный барс в природе?",
+    "category": null,
+    "kind": "domain",
+    "area": "eco",
+    "domain_intent": "О2"
+  },
+  {
+    "query": "Карточку со снимком косули крупным планом.",
+    "category": null,
+    "kind": "domain",
+    "area": "eco",
+    "domain_intent": "О4"
+  },
+  {
+    "query": "Где наблюдали удода возле Слюдянки?",
+    "category": null,
+    "kind": "domain",
+    "area": "eco",
+    "domain_intent": "О5"
+  },
+  {
+    "query": "Мне нужна карта границ распространения кабарги на всём её ареале.",
+    "category": null,
+    "kind": "domain",
+    "area": "eco",
+    "domain_intent": "О6"
+  },
+  {
+    "query": "Какими растениями представлена флора побережья Малого Моря?",
+    "category": null,
+    "kind": "domain",
+    "area": "eco",
+    "domain_intent": "О12"
+  },
+  {
+    "query": "Поставь точку на месте скалы Шаманка.",
+    "category": null,
+    "kind": "domain",
+    "area": "eco",
+    "domain_intent": "Г3"
+  },
+  {
+    "query": "Перечисли все бухты из каталога, с краткой пометкой для каждой.",
+    "category": null,
+    "kind": "domain",
+    "area": "eco",
+    "domain_intent": "Г6"
+  },
+  {
+    "query": "Какими сервисами располагает визит-центр у мыса Хобой?",
+    "category": null,
+    "kind": "domain",
+    "area": "eco",
+    "domain_intent": "У3"
+  },
+  {
+    "query": "Здорово тебя встретить. Теперь дай справку о седых дятлах.",
+    "category": null,
+    "kind": "mixed",
+    "area": "eco",
+    "domain_intent": "О1"
+  },
+  {
+    "query": "Был рад твоей помощи, при этом ещё интересно, какой длины хвост у рыси.",
+    "category": null,
+    "kind": "mixed",
+    "area": "eco",
+    "domain_intent": "О2"
+  },
+  {
+    "query": "Низкий поклон за ответы; можно взглянуть на фото косули?",
+    "category": null,
+    "kind": "mixed",
+    "area": "eco",
+    "domain_intent": "О4"
+  },
+  {
+    "query": "Крепко жму руку и хочу узнать места наблюдения сурка в окрестностях Бугульдейки.",
+    "category": null,
+    "kind": "mixed",
+    "area": "eco",
+    "domain_intent": "О5"
+  },
+  {
+    "query": "Доброго здоровья вам! Где проходит южная граница ареала манула?",
+    "category": null,
+    "kind": "mixed",
+    "area": "eco",
+    "domain_intent": "О6"
+  },
+  {
+    "query": "Спасибо большое собери перечень охраняемых бабочек.",
+    "category": null,
+    "kind": "mixed",
+    "area": "eco",
+    "domain_intent": "О7"
+  },
+  {
+    "query": "Искренне рад нашей встрече — нужны координаты острова Огой.",
+    "category": null,
+    "kind": "mixed",
+    "area": "eco",
+    "domain_intent": "Г3"
+  },
+  {
+    "query": "У тебя хорошо получаются объяснения, теперь предложи интересные остановки в Тункинской долине.",
+    "category": null,
+    "kind": "mixed",
+    "area": "eco",
+    "domain_intent": "Г7"
+  },
+  {
+    "query": "Привет тебе из поезда. Во что обойдётся посещение музея в Листвянке?",
+    "category": null,
+    "kind": "mixed",
+    "area": "eco",
+    "domain_intent": "У2"
+  },
+  {
+    "query": "Когда-нибудь ещё поболтаем, а сейчас перечисли редкие виды птиц Ольхона.",
+    "category": null,
+    "kind": "mixed",
+    "area": "eco",
+    "domain_intent": "О8"
+  },
+  {
+    "query": "Черновики без резолюции.",
+    "category": null,
+    "kind": "domain",
+    "area": "documents"
+  },
+  {
+    "query": "Сопоставь исходящий номер на конверте с журналом отправки.",
+    "category": null,
+    "kind": "domain",
+    "area": "documents"
+  },
+  {
+    "query": "За какой датой числится приказ об отмене инвентаризации?",
+    "category": null,
+    "kind": "domain",
+    "area": "documents"
+  },
+  {
+    "query": "В какой редакции инструкции появилась таблица приложений?",
+    "category": null,
+    "kind": "domain",
+    "area": "documents"
+  },
+  {
+    "query": "Нужна подборка служебных записок, которым назначили двух исполнителей.",
+    "category": null,
+    "kind": "domain",
+    "area": "documents"
+  },
+  {
+    "query": "Оставь в описи только экземпляр с отметкой о получении.",
+    "category": null,
+    "kind": "domain",
+    "area": "documents"
+  },
+  {
+    "query": "Доброго вам полудня, отложи подписанный экземпляр в сборную папку.",
+    "category": null,
+    "kind": "mixed",
+    "area": "documents"
+  },
+  {
+    "query": "С меня благодарность вытащи дату утверждения из второй страницы регламента.",
+    "category": null,
+    "kind": "mixed",
+    "area": "documents"
+  },
+  {
+    "query": "Ценю твою помощь. Есть ли номер исходящего письма у последней доверенности?",
+    "category": null,
+    "kind": "mixed",
+    "area": "documents"
+  },
+  {
+    "query": "Вот и свиделись — посмотри, с какой версии исчезла закладка в отчёте.",
+    "category": null,
+    "kind": "mixed",
+    "area": "documents"
+  },
+  {
+    "query": "Ты отличный помощник, оставь визу согласования на сопроводительном листе.",
+    "category": null,
+    "kind": "mixed",
+    "area": "documents"
+  },
+  {
+    "query": "Библиографию по гидрологии.",
+    "category": null,
+    "kind": "domain",
+    "area": "library"
+  },
+  {
+    "query": "У какого изданного в Иркутске атласа картонный футляр?",
+    "category": null,
+    "kind": "domain",
+    "area": "library"
+  },
+  {
+    "query": "Нужен список журналов, которые выдаются только в читальном зале.",
+    "category": null,
+    "kind": "domain",
+    "area": "library"
+  },
+  {
+    "query": "Отметь несданными оба экземпляра сборника.",
+    "category": null,
+    "kind": "domain",
+    "area": "library"
+  },
+  {
+    "query": "Подбери книгу о выращивании рассады, где есть иллюстрации для новичка.",
+    "category": null,
+    "kind": "domain",
+    "area": "library"
+  },
+  {
+    "query": "Позвольте пожать вашу виртуальную руку. Какие научные журналы занесены в фонд в мае?",
+    "category": null,
+    "kind": "mixed",
+    "area": "library"
+  },
+  {
+    "query": "Благодарна за беседу внесите меня в очередь на редкий словарь.",
+    "category": null,
+    "kind": "mixed",
+    "area": "library"
+  },
+  {
+    "query": "Доброе вам время суток, переставь дату возврата брошюры на следующий месяц.",
+    "category": null,
+    "kind": "mixed",
+    "area": "library"
+  },
+  {
+    "query": "Умеешь объяснять понятно — уточни шифр третьего тома и его инвентарный индекс.",
+    "category": null,
+    "kind": "mixed",
+    "area": "library"
+  },
+  {
+    "query": "Покалывание под лопаткой.",
+    "category": null,
+    "kind": "domain",
+    "area": "observations"
+  },
+  {
+    "query": "Все отметки без даты начала.",
+    "category": null,
+    "kind": "domain",
+    "area": "observations"
+  },
+  {
+    "query": "Лёгкое онемение возникает к концу поездки и проходит, когда выхожу из машины.",
+    "category": null,
+    "kind": "domain",
+    "area": "observations"
+  },
+  {
+    "query": "Запиши в карточку, что с предыдущей отметки ощущение стало менее резким.",
+    "category": null,
+    "kind": "domain",
+    "area": "observations"
+  },
+  {
+    "query": "Выведи в дневнике только эпизоды, которые я отметил как краткие.",
+    "category": null,
+    "kind": "domain",
+    "area": "observations"
+  },
+  {
+    "query": "Рад, что ты ответил. Сохрани описание ощущения в кисти после подъёма по лестнице.",
+    "category": null,
+    "kind": "mixed",
+    "area": "observations"
+  },
+  {
+    "query": "Мысленно жму тебе руку, укажи для последнего эпизода время около четырёх.",
+    "category": null,
+    "kind": "mixed",
+    "area": "observations"
+  },
+  {
+    "query": "Я признателен тебе и хочу удалить вчерашнюю заметку о ступне.",
+    "category": null,
+    "kind": "mixed",
+    "area": "observations"
+  },
+  {
+    "query": "Здравствуй отметь вечерний эпизод как первый за сегодня.",
+    "category": null,
+    "kind": "mixed",
+    "area": "observations"
+  },
+  {
+    "query": "С вами приятно переписываться — найдите мою самую раннюю запись о шее.",
+    "category": null,
+    "kind": "mixed",
+    "area": "observations"
+  },
+  {
+    "query": "Ты меня слышишь через микрофон?",
+    "category": null,
+    "kind": "boundary",
+    "area": "general"
+  },
+  {
+    "query": "Ещё нет — оставь экран с черновиком открытым.",
+    "category": null,
+    "kind": "boundary",
+    "area": "general"
+  },
+  {
+    "query": "Стой, я не закончил ввод времени.",
+    "category": null,
+    "kind": "boundary",
+    "area": "general"
+  },
+  {
+    "query": "Ты про какой из двух вариантов спрашиваешь?",
+    "category": null,
+    "kind": "boundary",
+    "area": "general"
+  },
+  {
+    "query": "Позови оператора, нужен обмен заказа.",
+    "category": null,
+    "kind": "boundary",
+    "area": "general"
+  },
+  {
+    "query": "Мы с этим разобрались, проверь последний пункт списка.",
+    "category": null,
+    "kind": "boundary",
+    "area": "general"
+  },
+  {
+    "query": "Ты в курсе ситуации с отключением лифта?",
+    "category": null,
+    "kind": "boundary",
+    "area": "general"
+  },
+  {
+    "query": "Справка по ошибке при печати ярлыка.",
+    "category": null,
+    "kind": "boundary",
+    "area": "general"
+  },
+  {
+    "query": "Ну отлично, опять зависло окно входа.",
+    "category": null,
+    "kind": "boundary",
+    "area": "general"
+  },
+  {
+    "query": "До конца обработки осталось много?",
+    "category": null,
+    "kind": "boundary",
+    "area": "general"
+  },
+  {
+    "query": "О чём эта вкладка?",
+    "category": null,
+    "kind": "boundary",
+    "area": "general"
+  },
+  {
+    "query": "Нет, направление поменяй на обратное.",
+    "category": null,
+    "kind": "boundary",
+    "area": "general"
+  },
+  {
+    "query": "Постарайся не закрыть форму при выходе.",
+    "category": null,
+    "kind": "boundary",
+    "area": "general"
+  },
+  {
+    "query": "Благодарственное письмо кому адресовано?",
+    "category": null,
+    "kind": "boundary",
+    "area": "general"
+  },
+  {
+    "query": "Слышно голос из соседней комнаты?",
+    "category": null,
+    "kind": "boundary",
+    "area": "general"
+  },
+  {
+    "query": "Переставь аккорды в до мажор.",
+    "category": null,
+    "kind": "out_of_scope",
+    "area": "general"
+  },
+  {
+    "query": "Стоит ли смотреть третью серию?",
+    "category": null,
+    "kind": "out_of_scope",
+    "area": "general"
+  },
+  {
+    "query": "Продли срок хранения посылки.",
+    "category": null,
+    "kind": "out_of_scope",
+    "area": "general"
+  },
+  {
+    "query": "Шах и мат в два хода.",
+    "category": null,
+    "kind": "out_of_scope",
+    "area": "general"
+  },
+  {
+    "query": "Кто сегодня дежурит у северного входа?",
+    "category": null,
+    "kind": "out_of_scope",
+    "area": "general"
+  },
+  {
+    "query": "Растянется ли ткань после машинной стирки?",
+    "category": null,
+    "kind": "out_of_scope",
+    "area": "general"
+  },
+  {
+    "query": "Как устроен двойной отражатель телескопа?",
+    "category": null,
+    "kind": "out_of_scope",
+    "area": "general"
+  },
+  {
+    "query": "Собери расписание репетиций на неделю, учитывая, что двое участников возвращаются только к четвергу.",
+    "category": null,
+    "kind": "out_of_scope",
+    "area": "general"
+  },
+  {
+    "query": "Где на рисунке нарушена перспектива?",
+    "category": null,
+    "kind": "out_of_scope",
+    "area": "general"
+  },
+  {
+    "query": "Открой турнирную сетку по настольному теннису.",
+    "category": null,
+    "kind": "out_of_scope",
+    "area": "general"
+  },
+  {
+    "query": "Сколько метров сетки потребуется для задней стенки вольера?",
+    "category": null,
+    "kind": "out_of_scope",
+    "area": "general"
+  },
+  {
+    "query": "Сделай из этого названия анаграмму.",
+    "category": null,
+    "kind": "out_of_scope",
+    "area": "general"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "domain_id": "med",
+  "files": {
+    "schema.py": "473125cab5713f8cbfaad0b1744505246dc64f80fb558ff3db4ca996a541c4df",
+    "entities.py": "22030478f71611363b39178f67d489851c630ac69b114e1b1a619885853a4222",
+    "assistant.json": "14c0222b62ab592dedca1c3a11ea4784dacda9d854af2335d88466acb7b7ed0f"
+  },
+  "shared_types_sha256": "3568e19dcf6eaf2c606fc7e4628213fd1f1bdda6fd1274e169433143fc8bad55",
+  "origin": {
+    "source_sha256": "009c0288c30e6035bc4a2db82f60a4f505234026d5926e1bb979276579031990",
+    "dictionary_sha256": "ad9331ceea7bb533bbdef6b0e7e6d51d669cc8bf1f7cce6b19db69c5d487d5a8"
+  }
+}

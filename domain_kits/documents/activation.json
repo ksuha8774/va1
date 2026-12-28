@@ -1,0 +1,16 @@
+{
+  "domain_id": "documents",
+  "files": {
+    "schema.py": "fddbf79b654da8a60841736e134208c836c3e69943589940f8e72f4c86bf8244",
+    "entities.py": "164135575760b09633a69a86cde03ec85550405dd6c61bd3afc34acf5be8b276",
+    "regex_patterns.py": "28d1884c80b5eebdcaf464136304d5433824c7539d86c916f394c2f730018253",
+    "rules.py": "afd9c3b93f72651e996e2ecfae2a8a0786b1447e6e47f545bd004a4b331a24dd",
+    "slot_ranking/cross_encoder_dataset.json": "1e2218d67d25276a817bda886596918fef1dccbbfeeacfdddc9fd03389945830",
+    "slot_ranking/validation_split.json": "e85f790eb6aab1b1d44cb0910665c050aaec2795200ad247b7b467f6fa721051"
+  },
+  "shared_types_sha256": "3568e19dcf6eaf2c606fc7e4628213fd1f1bdda6fd1274e169433143fc8bad55",
+  "origin": {
+    "source_sha256": "c261004849f4d7cc725345036d73356aab9342e542b6d7183006105a378f436c",
+    "dictionary_sha256": "4ebbcc21566b89a24995a9c669826a06805d6170cfb41449255684aee3785658"
+  }
+}
